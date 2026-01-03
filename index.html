@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای تو ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #210000, #000000, #220109); 
+  perspective: 1200px;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* کارت */
+.card {
+  width: 92%;
+  max-width: 450px;
+  height: 550px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* جلو و پشت کارت */
+.card .front,
+.card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+}
+
+/* جلو کارت */
+.card .front {
+  justify-content: flex-start;
+}
+
+/* slider جلو کارت */
+.slider {
+  width: 100%;
+  height: 400px; /* بزرگتر برای جلوه لوکس‌تر */
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.slides img.active {
+  opacity: 1;
+}
+
+/* بخش متن جلو کارت scrollable */
+.front-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-height: 250px; /* متن قابل اسکرول */
+  overflow-y: auto;
+  padding-right: 5px; /* برای scrollbar */
+}
+
+/* scrollbar شیک */
+.front-content::-webkit-scrollbar {
+  width: 5px;
+}
+.front-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 3px;
+}
+.front-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+h1 {
+  text-align: center;
+  font-size: 25px;
+  color: #ffb6c9;
+  margin-bottom: 10px;
+}
+
+.message {
+  text-align: center;
+  font-size: 15.6px;
+  line-height: 2;
+  margin-bottom: 8px;
+}
+
+.signature {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14.8px;
+  color: #ffe1ea;
+}
+
+/* پشت کارت */
+.card .back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* عکس پشت کارت */
+.card .back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+/* متن روی پشت کارت */
+.card .back .back-text {
+  position: absolute;
+  bottom: 20px;
+  width: 90%;
+  color: #ffe6f0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.8;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* responsive موبایل */
+@media screen and (max-width: 500px) {
+  .front-content {
+    max-height: 200px; /* متن کوتاه‌تر برای موبایل */
+  }
+  .slider {
+    height: 350px;
+  }
+  .card {
+    height: 580px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="Behnam Bani - Setareh Mishi (Guitar Version).mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+
+  <!-- جلو کارت -->
+  <div class="front">
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="photo.jpg" class="active">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo7.jpg">
+      </div>
+    </div>
+
+    <div class="front-content">
+      <h1>❤️ تولدت مبارک قلب من</h1>
+
+      <div class="message" style="transition-delay:0.2s;">
+        از همون روز اول، یه حس عجیب تو دلم افتاد…  
+        انگار دلم، خیلی زودتر از عقلم، تو رو انتخاب کرده بود ❤️
+      </div>
+
+      <div class="message" style="transition-delay:0.5s;">
+        تو برای من فقط یه اسم نیستی؛  
+        تو احساسی، نفسی، دنیایی که توش آرومم.  
+        وقتی کنارتم، زمان مکث می‌کنه  
+        و همه‌ی خستگی‌ها و دغدغه‌ها آروم آروم محو می‌شن.
+      </div>
+
+      <div class="message" style="transition-delay:0.8s;">
+        هر نگاهت، هر لبخندت،  
+        حتی سکوتت، قلبم رو دوباره زنده می‌کنه.  
+        تو فقط عشق من نیستی،  
+        خونه‌ی امن روحمی…  
+        جایی که همیشه می‌خوام برگردم.
+      </div>
+
+      <div class="message" style="transition-delay:1.1s;">
+        💖 آرزو می‌کنم امسال،  
+        دلت پر از آرامش باشه،  
+        لحظه‌هات پر از خنده،  
+        و خاطره‌هات پر از ما.  
+        بدون که من،  
+        همیشه و تا همیشه،  
+        عاشقانه دوستت دارم.
+      </div>
+
+      <div class="signature">
+       با تمام عشقم بهت 
+       <h3>
+         مهسا 🤍
+       </h3> 
+      </div>
+    </div>
+  </div>
+
+  <!-- پشت کارت -->
+  <div class="back">
+    <img src="photo6.jpg" id="futureImg">
+    <div class="back-text">
+      آینده‌مون پر از خنده، آرامش  
+      و دست‌هایی که هیچ‌وقت از هم جدا نمی‌شن 
+      <h4>    
+    ❤️  منو تو با رها کوچولومون 
+      </h4>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* موزیک */
+document.body.addEventListener("click", () => {
+  document.getElementById("bgMusic").play();
+}, { once: true });
+
+/* اسلایدشو fade */
+const imgs = document.querySelectorAll(".slides img");
+let i = 0;
+setInterval(() => {
+  imgs[i].classList.remove("active");
+  i = (i + 1) % imgs.length;
+  imgs[i].classList.add("active");
+}, 4000);
+
+/* کارت با لمس کاربر flip می‌شود */
+const card = document.getElementById("card");
+card.addEventListener("click", () => {
+  card.classList.toggle("flipped");
+  const futureImg = document.getElementById("futureImg");
+  setTimeout(() => {
+    futureImg.style.opacity = card.classList.contains("flipped") ? 1 : 0;
+  }, 300);
+});
+</script>
+
+</body>
+</html>
